@@ -97,19 +97,16 @@ st.markdown("Ask me anything about Formula 1!")
 with st.sidebar:
     st.markdown("### 🤖 Chatbot Status")
     
-    # Check LLM status
+    # Check LLM status (simplified - no health check to avoid rate limits)
     if is_llm_configured():
-        with st.spinner("Checking AI status..."):
-            health = check_llm_health()
-        
-        if health["available"]:
-            st.success(f"✅ AI Active: {LLM_MODEL}")
-        else:
-            st.warning(f"⚠️ AI Limited: {health.get('error', 'Unknown')}")
+        st.success(f"✅ AI Active: Google Gemini")
+        st.caption(f"Model: {LLM_MODEL}")
     else:
         st.warning("⚠️ AI not configured")
         st.info("""
-        To enable AI responses, set the `GROQ_API_KEY` environment variable.
+        To enable AI responses, set the `GEMINI_API_KEY` environment variable.
+        
+        Get your free API key at: https://ai.google.dev
         
         Stats queries will still work using live data!
         """)
@@ -123,7 +120,7 @@ with st.sidebar:
     - Pit stops, lap times
     - No AI needed!
     
-    **General Questions** → AI (Groq LLM)
+    **General Questions** → AI (Google Gemini)
     - History, rules, technical
     - Strategy, comparisons
     - Requires API key

@@ -26,7 +26,7 @@ The app also includes an F1-aware conversational chatbot powered by a free-tier 
 - Up-to-date F1 news from RSS/official sources
 
 ### 💬 F1 Chatbot
-- Free-tier hosted LLM (Groq / Llama 3.3)
+- Free-tier hosted LLM (Google Gemini 2.5 Flash)
 - Understands F1 terminology & context
 - Automatically answers:
   - Stats questions (standings, wins, points) via live data
@@ -104,29 +104,30 @@ pip install -r requirements.txt
 
 ### Step 4: Set Up Environment Variables
 
-The chatbot requires a Groq API key for AI-powered responses (stats queries work without it).
+The chatbot requires a Google Gemini API key for AI-powered responses (stats queries work without it).
 
-**Get a free Groq API key:**
-1. Visit https://console.groq.com/
-2. Sign up (free, no credit card required)
-3. Go to API Keys → Create new key
+**Get a free Gemini API key:**
+1. Visit https://ai.google.dev/gemini-api/docs/api-key
+2. Click "Get API key"
+3. Create or select a project
+4. Copy your API key
 
 **Set the environment variable:**
 
 ```bash
 # Windows (PowerShell)
-$env:GROQ_API_KEY="your-api-key-here"
+$env:GEMINI_API_KEY="your-api-key-here"
 
 # Windows (CMD)
-set GROQ_API_KEY=your-api-key-here
+set GEMINI_API_KEY=your-api-key-here
 
 # macOS/Linux
-export GROQ_API_KEY="your-api-key-here"
+export GEMINI_API_KEY="your-api-key-here"
 ```
 
-Or create a `.env` file (optional, requires `python-dotenv`):
+Or create a `.env` file (recommended):
 ```env
-GROQ_API_KEY=your-api-key-here
+GEMINI_API_KEY=your-api-key-here
 ```
 
 ### Step 5: Run the Application
@@ -144,8 +145,8 @@ The app will open in your browser at `http://localhost:8501`
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `GROQ_API_KEY` | For chatbot AI | Your Groq API key |
-| `GROQ_MODEL` | No | LLM model name (default: `llama-3.3-70b-versatile`) |
+| `GEMINI_API_KEY` | For chatbot AI | Your Google Gemini API key |
+| `GEMINI_MODEL` | No | LLM model name (default: `gemini-2.5-flash`) |
 
 ### Customization
 
@@ -167,7 +168,7 @@ Edit `core/config.py` to customize:
 | **RaceFans** | F1 news (RSS) | https://www.racefans.net/feed/ |
 | **PlanetF1** | F1 news (RSS) | https://www.planetf1.com/feed/ |
 | **Autosport** | F1 news (RSS) | https://www.autosport.com/rss/f1/news/ |
-| **Groq** | LLM inference | https://groq.com |
+| **Google Gemini** | LLM inference | https://ai.google.dev |
 
 ---
 

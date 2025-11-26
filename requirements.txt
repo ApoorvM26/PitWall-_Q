@@ -23,8 +23,8 @@ feedparser>=6.0.10
 # Date/time handling
 python-dateutil>=2.8.2
 
-# Groq LLM client (OpenAI-compatible)
-groq>=0.4.0
+# Google Gemini LLM client
+google-generativeai>=0.8.0
 
 # Charts (included with streamlit, but explicit for plotly)
 plotly>=5.18.0

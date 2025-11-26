@@ -287,7 +287,7 @@ def route_query(
             "content": "",
             "source": "llm",
             "error": "I can answer stats questions from live data, but for general F1 questions, "
-                     "please configure the GROQ_API_KEY environment variable to enable the AI assistant."
+                     "please configure the GEMINI_API_KEY environment variable to enable the AI assistant."
         }
     
     result = generate_f1_response(query, conversation_history)

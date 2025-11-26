@@ -12,7 +12,7 @@ All functions use in-memory caching via Streamlit.
 
 import requests
 from typing import Any
-from datetime import datetime
+from datetime import datetime, timezone
 
 from core.config import F1_API_BASE_URL, F1_API_TIMEOUT, DEFAULT_SEASON, CURRENT_YEAR
 from core.cache import cache_standings, cache_race_results
@@ -335,11 +335,17 @@ def get_next_race(season: int = CURRENT_YEAR) -> dict | None:
     if not schedule["success"] or not schedule["data"]:
         return None
     
-    now = datetime.now()
+    # Use timezone-aware datetime for comparison
+    now = datetime.now(timezone.utc)
     
     for race in schedule["data"]:
-        if race["datetime"] and race["datetime"] > now:
-            return race
+        if race["datetime"]:
+            # Make comparison timezone-aware
+            race_dt = race["datetime"]
+            if race_dt.tzinfo is None:
+                race_dt = race_dt.replace(tzinfo=timezone.utc)
+            if race_dt > now:
+                return race
     
     # No future races found - season might be over
     return None
@@ -361,10 +367,19 @@ def get_completed_races_count(season: int = CURRENT_YEAR) -> tuple[int, int]:
         return (0, 0)
     
     total = len(schedule["data"])
-    now = datetime.now()
+    # Use timezone-aware datetime for comparison
+    now = datetime.now(timezone.utc)
     
-    completed = sum(1 for race in schedule["data"] 
-                   if race["datetime"] and race["datetime"] < now)
+    def is_completed(race: dict) -> bool:
+        if not race["datetime"]:
+            return False
+        race_dt = race["datetime"]
+        # Ensure timezone-aware comparison
+        if race_dt.tzinfo is None:
+            race_dt = race_dt.replace(tzinfo=timezone.utc)
+        return race_dt < now
+    
+    completed = sum(1 for race in schedule["data"] if is_completed(race))
     
     return (completed, total)
 

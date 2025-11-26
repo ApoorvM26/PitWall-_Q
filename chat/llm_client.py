@@ -1,13 +1,12 @@
 """
 LLM client for PitWall IQ.
 
-Uses Groq's hosted LLM API for fast inference.
+Uses Google Gemini API for fast, high-quality inference.
 Provides a clean abstraction for generating chat responses.
 """
 
 from typing import Any
-from groq import Groq
-import os
+import google.generativeai as genai
 
 from core.config import (
     get_llm_api_key,
@@ -27,19 +26,39 @@ class LLMClientError(Exception):
 
 
 @cache_resource_singleton
-def _get_groq_client() -> Groq | None:
+@cache_resource_singleton
+def _get_gemini_model():
     """
-    Get or create a Groq client instance.
+    Get or create a Gemini model instance.
     Cached as a singleton for the session.
     
     Returns:
-        Groq client or None if not configured
+        Gemini GenerativeModel or None if not configured
     """
     api_key = get_llm_api_key()
     if not api_key:
         return None
     
-    return Groq(api_key=api_key)
+    try:
+        # Configure the API
+        genai.configure(api_key=api_key)
+        
+        # Create model with generation config
+        generation_config = {
+            "temperature": LLM_TEMPERATURE,
+            "max_output_tokens": LLM_MAX_TOKENS,
+        }
+        
+        model = genai.GenerativeModel(
+            model_name=LLM_MODEL,
+            generation_config=generation_config,
+        )
+        
+        return model
+    except Exception as e:
+        # Don't fail on initialization - fail on actual use
+        print(f"Warning: Failed to initialize Gemini model: {e}")
+        return None
 
 
 def generate_response(
@@ -55,7 +74,7 @@ def generate_response(
     Args:
         messages: List of message dicts with 'role' and 'content' keys
                   Roles can be 'system', 'user', or 'assistant'
-        system_prompt: Optional system prompt (prepended to messages)
+        system_prompt: Optional system prompt (prepended to conversation)
         model: Model name to use
         max_tokens: Maximum tokens in response
         temperature: Sampling temperature (0.0-2.0)
@@ -67,11 +86,11 @@ def generate_response(
         return {
             "success": False,
             "content": "",
-            "error": "LLM not configured. Please set the GROQ_API_KEY environment variable."
+            "error": "LLM not configured. Please set the GEMINI_API_KEY environment variable."
         }
     
-    client = _get_groq_client()
-    if not client:
+    gemini_model = _get_gemini_model()
+    if not gemini_model:
         return {
             "success": False,
             "content": "",
@@ -79,30 +98,42 @@ def generate_response(
         }
     
     try:
-        # Build messages list with optional system prompt
-        full_messages = []
+        # Build the conversation history for Gemini
+        # Gemini uses a chat session with history
+        chat_history = []
         
-        if system_prompt:
-            full_messages.append({"role": "system", "content": system_prompt})
-        
-        # Add user messages
-        for msg in messages:
-            full_messages.append({
-                "role": msg.get("role", "user"),
-                "content": msg.get("content", "")
+        # Add messages to history (skip system messages as they're handled separately)
+        for msg in messages[:-1]:  # All except the last user message
+            role = msg.get("role", "user")
+            content = msg.get("content", "")
+            
+            if role == "system":
+                continue  # Skip system messages in history
+            
+            # Gemini uses "user" and "model" roles
+            gemini_role = "user" if role == "user" else "model"
+            chat_history.append({
+                "role": gemini_role,
+                "parts": [content]
             })
         
-        # Make the API call
-        response = client.chat.completions.create(
-            model=model,
-            messages=full_messages,
-            max_tokens=max_tokens,
-            temperature=temperature,
-            timeout=LLM_TIMEOUT,
-        )
+        # Get the last user message
+        last_message = messages[-1]["content"] if messages else ""
+        
+        # Prepend system prompt to the user's message
+        if system_prompt:
+            full_message = f"{system_prompt}\n\nUser question: {last_message}"
+        else:
+            full_message = last_message
+        
+        # Start a chat session with history
+        chat = gemini_model.start_chat(history=chat_history)
+        
+        # Send the message
+        response = chat.send_message(full_message)
         
         # Extract the response content
-        content = response.choices[0].message.content
+        content = response.text
         
         return {
             "success": True,
@@ -110,8 +141,8 @@ def generate_response(
             "error": None,
             "model": model,
             "usage": {
-                "prompt_tokens": response.usage.prompt_tokens if response.usage else 0,
-                "completion_tokens": response.usage.completion_tokens if response.usage else 0,
+                "prompt_tokens": 0,  # Gemini doesn't provide token counts easily
+                "completion_tokens": 0,
             }
         }
         
@@ -119,12 +150,14 @@ def generate_response(
         error_message = str(e)
         
         # Handle common error types
-        if "rate_limit" in error_message.lower():
-            error_message = "Rate limit reached. Please wait a moment and try again."
+        if "quota" in error_message.lower() or "limit" in error_message.lower():
+            error_message = "Rate limit or quota reached. Please wait a moment and try again."
         elif "timeout" in error_message.lower():
             error_message = "Request timed out. Please try again."
-        elif "invalid_api_key" in error_message.lower() or "authentication" in error_message.lower():
-            error_message = "Invalid API key. Please check your GROQ_API_KEY."
+        elif "invalid" in error_message.lower() and "api" in error_message.lower():
+            error_message = "Invalid API key. Please check your GEMINI_API_KEY."
+        elif "safety" in error_message.lower():
+            error_message = "Response blocked by safety filters. Please rephrase your question."
         
         return {
             "success": False,
@@ -194,4 +227,3 @@ def check_llm_health() -> dict:
             "model": LLM_MODEL,
             "error": result.get("error", "Unknown error")
         }
-

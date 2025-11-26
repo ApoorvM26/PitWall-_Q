@@ -73,12 +73,13 @@ FUN_FACTS_SOURCES: Final[list[dict]] = [
 ]
 
 # =============================================================================
-# LLM CONFIGURATION (Groq)
+# LLM CONFIGURATION (Google Gemini)
 # =============================================================================
-LLM_PROVIDER: Final[str] = "groq"
-LLM_MODEL: Final[str] = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
-LLM_API_KEY_ENV: Final[str] = "GROQ_API_KEY"
-LLM_MAX_TOKENS: Final[int] = 1024
+LLM_PROVIDER: Final[str] = "gemini"
+# Gemini 2.5 Flash - Latest model with improved performance
+LLM_MODEL: Final[str] = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+LLM_API_KEY_ENV: Final[str] = "GEMINI_API_KEY"
+LLM_MAX_TOKENS: Final[int] = 2048  # Conservative limit for free tier
 LLM_TEMPERATURE: Final[float] = 0.7
 LLM_TIMEOUT: Final[int] = 30  # seconds
 
@@ -137,12 +138,14 @@ F1_SYSTEM_PROMPT: Final[str] = """You are PitWall IQ, an expert Formula 1 assist
 - F1 circuits, their characteristics, and records
 - Technical aspects like DRS, ERS, aerodynamics, and power units
 
-You provide accurate, engaging responses about Formula 1. When discussing current season data, 
+You provide accurate, engaging, and concise responses about Formula 1. When discussing current season data, 
 be aware that you may not have the latest results - encourage users to check the dashboard 
-for live standings. Keep responses concise but informative. Use F1 terminology appropriately.
+for live standings. Use F1 terminology appropriately. Keep responses informative but not overly long.
 
 If asked about very recent events you're unsure about, acknowledge the limitation and suggest 
-checking official sources."""
+checking official sources.
+
+Format your responses clearly with bullet points or short paragraphs for readability."""
 
 # =============================================================================
 # DATA SOURCES INFO (for Sources & Credits page)
@@ -166,9 +169,9 @@ DATA_SOURCES_INFO: Final[dict] = {
         "sources": ["RaceFans", "PlanetF1", "Autosport"]
     },
     "llm": {
-        "name": "Groq Cloud",
-        "description": "Ultra-fast LLM inference using Llama 3.3 70B model",
-        "url": "https://groq.com",
+        "name": "Google Gemini",
+        "description": "Advanced AI using Gemini 2.5 Flash model",
+        "url": "https://ai.google.dev",
         "model": LLM_MODEL
     }
 }
