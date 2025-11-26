@@ -1,4 +1,4 @@
-# 🏎️ PitWall IQ
+<img width="2295" height="3874" alt="image" src="https://github.com/user-attachments/assets/1243a009-c86d-41b6-b3ec-34789ec2e861" /># 🏎️ PitWall IQ
 
 **Your Ultimate Formula 1 Intelligence, Analytics, and Insights Dashboard**
 
@@ -216,6 +216,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [ ] Weather integration
 
 ---
+
+## Architecture Diagram
+<img width="2295" height="3874" alt="image" src="https://github.com/user-attachments/assets/69301519-f232-4789-a7a7-06bfefdc4749" />
+
 
 **Built with ❤️ for F1 fans everywhere**
 
