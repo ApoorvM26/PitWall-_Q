@@ -1,0 +1,19 @@
+[theme]
+# F1-inspired dark theme with racing red accents
+primaryColor = "#E10600"           # F1 Red
+backgroundColor = "#0D0D0D"        # Near black
+secondaryBackgroundColor = "#1A1A1A"  # Dark gray
+textColor = "#FFFFFF"              # White text
+font = "sans serif"
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[runner]
+magicEnabled = true
+

@@ -1,0 +1,31 @@
+# PitWall IQ - Formula 1 Analytics Dashboard
+# Core dependencies
+
+# Web framework
+streamlit>=1.28.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# HTTP requests
+requests>=2.31.0
+
+# HTML parsing
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Data manipulation
+pandas>=2.0.0
+
+# RSS feed parsing
+feedparser>=6.0.10
+
+# Date/time handling
+python-dateutil>=2.8.2
+
+# Groq LLM client (OpenAI-compatible)
+groq>=0.4.0
+
+# Charts (included with streamlit, but explicit for plotly)
+plotly>=5.18.0
+

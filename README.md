@@ -1,114 +1,222 @@
-# PitWall-_Q
-PitWall IQ is your all-in-one Formula 1 intelligence hub, combining live standings, race stats, telemetry insights, trivia, historical records, and news into one sleek dashboard. Featuring a smart F1 chatbot, PitWall IQ turns raw racing data into fast, clear, and interactive insights.
+# 🏎️ PitWall IQ
 
-🏎️ PitWall IQ
-Your ultimate Formula 1 intelligence, analytics, and insights dashboard.
+**Your Ultimate Formula 1 Intelligence, Analytics, and Insights Dashboard**
 
 PitWall IQ is a lightweight, high-performance Formula 1 analytics dashboard built with Streamlit. It brings together real-time standings, race insights, telemetry highlights, historical records, trivia, and fresh F1 news — all in one beautifully designed interface.
 
 The app also includes an F1-aware conversational chatbot powered by a free-tier cloud LLM, letting you ask anything from stats queries to deep technical F1 questions.
 
-Zero local storage. No heavy installs. No costs. Just pure racing intelligence.
+**Zero local storage. No heavy installs. No costs. Just pure racing intelligence.**
 
-🚀 Features
-📊 F1 Overview Dashboard
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-Live driver & constructor standings
+---
 
-Race results and seasonal progress
+## 🚀 Features
 
-Line charts for points evolution
+### 📊 F1 Overview Dashboard
+- Live driver & constructor standings
+- Race results and seasonal progress
+- Line charts for points evolution
+- Fastest pit stops & top-speed metrics
+- Curated historical records & iconic F1 stats
+- Fun facts refreshed from external trivia sites
+- Up-to-date F1 news from RSS/official sources
 
-Fastest pit stops & top-speed metrics
+### 💬 F1 Chatbot
+- Free-tier hosted LLM (Groq / Llama 3.3)
+- Understands F1 terminology & context
+- Automatically answers:
+  - Stats questions (standings, wins, points) via live data
+  - General F1 knowledge via AI
+  - Tech, strategy, tyres, drivers, history, etc.
 
-Curated historical records & iconic F1 stats
+### 📚 Sources & Credits Page
+- Full transparency of all APIs, websites, and LLM providers used
+- Designed to keep data clear, verifiable, and open
 
-Fun facts refreshed from external trivia sites
+---
 
-Up-to-date F1 news from RSS/official sources
+## 🏗️ Architecture
 
-💬 F1 Chatbot
+```
+PitWall-IQ/
+├── app.py                          # Main Streamlit entrypoint
+├── pages/
+│   ├── 01_F1_Overview_Dashboard.py # Dashboard page
+│   ├── 02_F1_Chatbot.py            # Chatbot page
+│   └── 03_Sources_and_Credits.py   # Sources page
+├── core/
+│   ├── config.py                   # Configuration & constants
+│   └── cache.py                    # Caching utilities
+├── data_sources/
+│   ├── f1_api.py                   # Jolpica F1 API client
+│   ├── telemetry.py                # OpenF1 API client
+│   ├── news_web.py                 # RSS news fetcher
+│   └── fun_facts_web.py            # Trivia & records
+├── chat/
+│   ├── llm_client.py               # Groq LLM client
+│   └── router.py                   # Query routing logic
+├── .streamlit/
+│   └── config.toml                 # Streamlit theme
+├── requirements.txt                # Python dependencies
+└── README.md                       # This file
+```
 
-Free-tier hosted LLM (e.g., Groq / Hugging Face)
+### Key Design Principles
+- ✅ No database required
+- ✅ No files written at runtime
+- ✅ No local LLM server needed
+- ✅ Pure API-driven data
+- ✅ In-memory caching only (`st.cache_data`)
 
-Understands F1 terminology & context
+---
 
-Automatically answers:
+## 📦 Installation
 
-Stats questions (standings, wins, points)
+### Prerequisites
+- Python 3.10 or higher
+- pip (Python package manager)
 
-General F1 knowledge
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/yourusername/pitwall-iq.git
+cd pitwall-iq
+```
 
-Tech, strategy, tyres, drivers, history, etc.
+### Step 2: Create a Virtual Environment (Recommended)
+```bash
+# Windows
+python -m venv venv
+venv\Scripts\activate
 
-📚 Sources & Credits Page
+# macOS/Linux
+python3 -m venv venv
+source venv/bin/activate
+```
 
-Full transparency of all APIs, websites, and LLM providers used
+### Step 3: Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-Designed to keep data clear, verifiable, and open
+### Step 4: Set Up Environment Variables
 
-🧱 Architecture Highlights
+The chatbot requires a Groq API key for AI-powered responses (stats queries work without it).
 
-Frontend: Streamlit multipage application
+**Get a free Groq API key:**
+1. Visit https://console.groq.com/
+2. Sign up (free, no credit card required)
+3. Go to API Keys → Create new key
 
-No local storage: No DB, no caching files, no embeddings on disk
+**Set the environment variable:**
 
-APIs used:
+```bash
+# Windows (PowerShell)
+$env:GROQ_API_KEY="your-api-key-here"
 
-Ergast-like API for standings & results
+# Windows (CMD)
+set GROQ_API_KEY=your-api-key-here
 
-OpenF1 / FastF1 for telemetry & race metrics
+# macOS/Linux
+export GROQ_API_KEY="your-api-key-here"
+```
 
-RSS/HTML parsing for news
+Or create a `.env` file (optional, requires `python-dotenv`):
+```env
+GROQ_API_KEY=your-api-key-here
+```
 
-Trivia, records, and fun facts scraped from external sources
+### Step 5: Run the Application
+```bash
+streamlit run app.py
+```
 
-LLM: Hosted free-tier model (via Groq/HF Inference)
+The app will open in your browser at `http://localhost:8501`
 
-Caching: Only in-memory via st.cache_data (ephemeral)
+---
 
-📦 Tech Stack
+## 🔧 Configuration
 
-Python 3.10+
+### Environment Variables
 
-Streamlit
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GROQ_API_KEY` | For chatbot AI | Your Groq API key |
+| `GROQ_MODEL` | No | LLM model name (default: `llama-3.3-70b-versatile`) |
 
-Requests
+### Customization
 
-BeautifulSoup4
+Edit `core/config.py` to customize:
+- Default season year
+- Cache TTL (time-to-live) durations
+- Team colors
+- System prompts for chatbot
+- API timeouts
 
-Pandas
+---
 
-🌐 Pages Overview
-1. F1 Overview Dashboard
+## 🌐 Data Sources
 
-Live stats, charts, telemetry, trivia, historical records, and news.
+| Source | Description | URL |
+|--------|-------------|-----|
+| **Jolpica F1 API** | Race results, standings, schedules | https://api.jolpi.ca/ergast/f1 |
+| **OpenF1 API** | Telemetry, pit stops, car data | https://api.openf1.org/v1 |
+| **RaceFans** | F1 news (RSS) | https://www.racefans.net/feed/ |
+| **PlanetF1** | F1 news (RSS) | https://www.planetf1.com/feed/ |
+| **Autosport** | F1 news (RSS) | https://www.autosport.com/rss/f1/news/ |
+| **Groq** | LLM inference | https://groq.com |
 
-2. F1 Chatbot
+---
 
-Ask questions about drivers, seasons, races, tyre strategies, histories, and technical terms.
+## 📱 Screenshots
 
-3. Sources & Credits
+*(Coming soon)*
 
-Displays all APIs, websites, and LLM providers powering the app.
+---
 
-📝 Disclaimer
+## 🤝 Contributing
 
-PitWall IQ is an unofficial, fan-made project.
-All Formula 1 data, names, trademarks, and content belong to their respective owners.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-💡 Future Enhancements
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-Driver & team comparison modules
+---
 
-Circuit-specific insights
+## ⚠️ Disclaimer
 
-Race-weekend mode with FP/Q/R coverage
+**This is an unofficial, fan-made project.**
 
-AI-powered summaries for each GP weekend
+- PitWall IQ is not affiliated with, endorsed by, or connected to Formula 1, FIA, or any F1 team.
+- All Formula 1 logos, trademarks, and content belong to their respective owners.
+- Data is provided "as-is" from third-party APIs and may contain inaccuracies or delays.
+- This project is for educational and entertainment purposes only.
 
-Optional local RAG mode (still keeping it lightweight!)
+---
 
-Free-tier LLM API (Groq / Hugging Face)
+## 📄 License
 
-No GPU needed. No Docker needed. No local models involved.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 💡 Future Enhancements
+
+- [ ] Driver & team comparison modules
+- [ ] Circuit-specific insights
+- [ ] Race-weekend mode with FP/Q/R coverage
+- [ ] AI-powered summaries for each GP weekend
+- [ ] Tyre strategy visualizations
+- [ ] Weather integration
+
+---
+
+**Built with ❤️ for F1 fans everywhere**
+
+🏎️ *"If you no longer go for a gap that exists, you are no longer a racing driver."* - Ayrton Senna
