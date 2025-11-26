@@ -35,97 +35,163 @@ st.set_page_config(
     }
 )
 
-# Custom CSS for enhanced styling
+# Custom CSS for enhanced styling with F1 racing visuals
 st.markdown("""
 <style>
-    /* Main background and container styling */
+    /* Import racing-style font */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Titillium+Web:wght@400;600;700&display=swap');
+    
+    /* Main background with subtle racing grid pattern */
     .stApp {
-        background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 50%, #0D0D0D 100%);
+        background: 
+            linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 50%, #0D0D0D 100%);
+    }
+    
+    /* Checkered flag pattern for headers */
+    .checkered-header {
+        background: repeating-conic-gradient(#1a1a1a 0% 25%, #2a2a2a 0% 50%) 
+                    50% / 20px 20px;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
     }
     
     /* Racing stripe accent */
     .main .block-container {
         padding-top: 2rem;
-        border-left: 3px solid #E10600;
+        border-left: 4px solid;
+        border-image: linear-gradient(180deg, #E10600 0%, #FF1E1E 50%, #E10600 100%) 1;
     }
     
-    /* Header styling */
-    h1, h2, h3 {
-        font-family: 'Titillium Web', 'Segoe UI', sans-serif;
+    /* Header styling with racing font */
+    h1 {
+        font-family: 'Orbitron', 'Titillium Web', sans-serif !important;
+        font-weight: 900 !important;
+        color: #FFFFFF !important;
+        text-shadow: 2px 2px 4px rgba(225, 6, 0, 0.4);
+        letter-spacing: 2px;
+    }
+    
+    h2, h3 {
+        font-family: 'Titillium Web', sans-serif;
         font-weight: 700;
     }
     
-    h1 {
-        color: #FFFFFF;
-        text-shadow: 2px 2px 4px rgba(225, 6, 0, 0.3);
-    }
-    
-    /* Metric card styling */
+    /* Racing number style for metrics */
     [data-testid="stMetric"] {
         background: linear-gradient(145deg, #1A1A1A, #252525);
         padding: 1rem;
         border-radius: 10px;
         border: 1px solid #333;
+        border-top: 3px solid #E10600;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        position: relative;
+    }
+    
+    [data-testid="stMetric"]::before {
+        content: "🏁";
+        position: absolute;
+        top: -10px;
+        right: 10px;
+        font-size: 1.2rem;
+        opacity: 0.3;
     }
     
     [data-testid="stMetricValue"] {
-        color: #E10600;
+        color: #E10600 !important;
         font-weight: 700;
+        font-family: 'Orbitron', monospace;
     }
     
-    /* Sidebar styling */
+    /* Sidebar with racing stripe */
     [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0D0D0D 0%, #1A1A1A 100%);
-        border-right: 2px solid #E10600;
+        background: linear-gradient(180deg, #0D0D0D 0%, #151515 50%, #0D0D0D 100%);
+        border-right: 3px solid #E10600;
+    }
+    
+    [data-testid="stSidebar"]::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 5px;
+        height: 100%;
+        background: repeating-linear-gradient(
+            0deg,
+            #E10600 0px,
+            #E10600 10px,
+            #FFFFFF 10px,
+            #FFFFFF 20px
+        );
     }
     
     [data-testid="stSidebar"] .stMarkdown h1 {
         color: #E10600;
         font-size: 1.8rem;
+        font-family: 'Orbitron', sans-serif !important;
     }
     
-    /* Button styling */
+    /* Racing-style buttons */
     .stButton > button {
         background: linear-gradient(90deg, #E10600, #FF1E1E);
         color: white;
         border: none;
         font-weight: 600;
+        font-family: 'Titillium Web', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
         transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stButton > button::after {
+        content: "→";
+        position: absolute;
+        right: -20px;
+        transition: right 0.3s ease;
     }
     
     .stButton > button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(225, 6, 0, 0.4);
+        box-shadow: 0 4px 12px rgba(225, 6, 0, 0.5);
+        padding-right: 30px;
     }
     
-    /* Tab styling */
+    .stButton > button:hover::after {
+        right: 10px;
+    }
+    
+    /* Tab styling with racing feel */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
+        background: linear-gradient(90deg, #0D0D0D, #1A1A1A);
+        padding: 5px;
+        border-radius: 10px;
     }
     
     .stTabs [data-baseweb="tab"] {
         background-color: #1A1A1A;
-        border-radius: 8px 8px 0 0;
+        border-radius: 8px;
         border: 1px solid #333;
         color: #CCC;
+        font-family: 'Titillium Web', sans-serif;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
     }
     
     .stTabs [aria-selected="true"] {
         background: linear-gradient(145deg, #E10600, #FF1E1E);
         color: white;
+        border: none;
     }
     
     /* DataFrame styling */
     [data-testid="stDataFrame"] {
         border-radius: 10px;
         overflow: hidden;
-    }
-    
-    /* Expander styling */
-    .streamlit-expanderHeader {
-        background-color: #1A1A1A;
-        border-radius: 8px;
+        border: 1px solid #333;
     }
     
     /* Chat message styling */
@@ -133,21 +199,43 @@ st.markdown("""
         background-color: #1A1A1A;
         border-radius: 10px;
         border: 1px solid #333;
+        border-left: 3px solid #E10600;
     }
     
-    /* Card-like containers */
-    .element-container:has(.stMarkdown) {
-        background-color: transparent;
-    }
-    
-    /* Custom card class */
+    /* Custom F1 card class */
     .f1-card {
         background: linear-gradient(145deg, #1A1A1A, #252525);
         padding: 1.5rem;
         border-radius: 12px;
         border: 1px solid #333;
+        border-top: 3px solid #E10600;
         margin-bottom: 1rem;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .f1-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, transparent 50%, rgba(225, 6, 0, 0.1) 50%);
+    }
+    
+    /* Racing flag decoration */
+    .racing-header {
+        position: relative;
+        padding-left: 40px;
+    }
+    
+    .racing-header::before {
+        content: "🏎️";
+        position: absolute;
+        left: 0;
+        font-size: 1.5rem;
     }
     
     /* News item styling */
@@ -155,16 +243,81 @@ st.markdown("""
         padding: 1rem;
         border-left: 3px solid #E10600;
         margin-bottom: 0.5rem;
-        background: #1A1A1A;
+        background: linear-gradient(90deg, #1A1A1A, transparent);
+    }
+    
+    /* Pit board style dividers */
+    hr {
+        border: none;
+        height: 2px;
+        background: linear-gradient(90deg, #E10600, transparent);
+        margin: 2rem 0;
     }
     
     /* Footer styling */
     .footer {
         text-align: center;
         padding: 2rem;
-        color: #666;
+        color: #888;
         font-size: 0.9rem;
+        background: linear-gradient(180deg, transparent, rgba(225, 6, 0, 0.05));
+        border-top: 1px solid #333;
+        margin-top: 2rem;
     }
+    
+    /* Glowing effect for important elements */
+    .glow-red {
+        box-shadow: 0 0 15px rgba(225, 6, 0, 0.3);
+    }
+    
+    /* Speed lines animation */
+    @keyframes speedLines {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .speed-lines::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #E10600, transparent);
+        animation: speedLines 2s infinite;
+    }
+    
+    /* Checkered pattern for special sections */
+    .checkered-bg {
+        background-image: 
+            linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+            linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+            linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        background-color: #252525;
+    }
+    
+    /* Racing position numbers */
+    .position-badge {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(145deg, #E10600, #FF1E1E);
+        color: white;
+        font-family: 'Orbitron', monospace;
+        font-weight: 700;
+        text-align: center;
+        line-height: 30px;
+        border-radius: 5px;
+        margin-right: 10px;
+    }
+    
+    /* Tire compound colors */
+    .tire-soft { color: #FF0000; }
+    .tire-medium { color: #FFFF00; }
+    .tire-hard { color: #FFFFFF; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -172,70 +325,142 @@ st.markdown("""
 def main():
     """Main application entry point."""
     
-    # Sidebar branding
+    # Sidebar branding with racing visuals
     with st.sidebar:
-        st.markdown(f"# {APP_ICON} PitWall IQ")
-        st.markdown(f"*{APP_SUBTITLE}*")
-        st.divider()
-        
-        # Quick stats in sidebar (if on dashboard)
-        st.markdown("### 🏁 Quick Navigation")
+        # Logo area
         st.markdown("""
-        Navigate using the pages in the sidebar above.
+        <div style="text-align: center; padding: 1rem 0;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏎️</div>
+            <h1 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 0; letter-spacing: 2px;">
+                PITWALL IQ
+            </h1>
+            <p style="font-size: 0.75rem; color: #E10600; letter-spacing: 2px; margin-top: 0.25rem;">
+                RACE SMARTER
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
         
-        - **Dashboard** - Live stats & insights
-        - **Chatbot** - Ask F1 questions
-        - **Sources** - Data attributions
-        """)
+        # Racing stripe separator
+        st.markdown("""
+        <div style="display: flex; justify-content: center; margin: 0.5rem 0;">
+            <div style="display: flex; gap: 2px;">
+                <div style="width: 15px; height: 3px; background: #E10600;"></div>
+                <div style="width: 15px; height: 3px; background: #FFF;"></div>
+                <div style="width: 15px; height: 3px; background: #E10600;"></div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
         
         st.divider()
-        st.markdown("---")
-        st.caption("Made with ❤️ for F1 fans")
-        st.caption("v1.0.0 | Unofficial Fan Project")
+        
+        # Quick navigation
+        st.markdown("### 🏁 Navigation")
+        st.markdown("""
+        <div style="font-size: 0.9rem;">
+            <p>📊 <strong>Dashboard</strong> - Live stats</p>
+            <p>🤖 <strong>Chatbot</strong> - Ask anything</p>
+            <p>📋 <strong>Sources</strong> - Credits</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.divider()
+        
+        # Footer with racing elements
+        st.markdown("""
+        <div style="text-align: center; padding: 1rem 0; font-size: 0.75rem; color: #666;">
+            <div style="margin-bottom: 0.5rem;">🏆 🏎️ 🏁</div>
+            <p>Made with ❤️ for F1 fans</p>
+            <p style="color: #444;">v1.0.0 | Unofficial Project</p>
+        </div>
+        """, unsafe_allow_html=True)
     
-    # Main content - Landing page
-    st.title(f"{APP_ICON} PitWall IQ")
-    st.markdown(f"## *{APP_SUBTITLE}*")
-    st.caption(APP_TAGLINE)
+    # Main content - Landing page with racing visuals
+    
+    # Hero section with racing theme
+    st.markdown("""
+    <div style="text-align: center; padding: 2rem 0;">
+        <div style="font-size: 4rem; margin-bottom: 0.5rem;">🏎️</div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.title(f"PitWall IQ")
+    
+    st.markdown(f"""
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <p style="font-size: 1.8rem; font-weight: 300; color: #E10600; font-family: 'Orbitron', sans-serif; letter-spacing: 3px;">
+            {APP_SUBTITLE}
+        </p>
+        <p style="font-size: 1rem; color: #888; margin-top: 0.5rem;">
+            {APP_TAGLINE}
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Animated racing stripe divider
+    st.markdown("""
+    <div style="display: flex; justify-content: center; margin: 1rem 0 2rem 0;">
+        <div style="display: flex; gap: 3px;">
+            <div style="width: 30px; height: 4px; background: #E10600;"></div>
+            <div style="width: 30px; height: 4px; background: #FFFFFF;"></div>
+            <div style="width: 30px; height: 4px; background: #E10600;"></div>
+            <div style="width: 30px; height: 4px; background: #FFFFFF;"></div>
+            <div style="width: 30px; height: 4px; background: #E10600;"></div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
     
     st.markdown("""
-    ---
-    
     **PitWall IQ** brings together real-time F1 data, telemetry insights, historical records, 
     and an AI-powered chatbot into one sleek dashboard.
-    
-    ### 🚀 Get Started
-    
-    Use the **sidebar navigation** to explore:
     """)
+    
+    st.markdown("### 🏁 Get Started")
+    st.markdown("Use the **sidebar navigation** to explore:")
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
         st.markdown("""
         <div class="f1-card">
-            <h3>📊 Dashboard</h3>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+            <h3 style="color: #E10600; font-family: 'Orbitron', sans-serif;">DASHBOARD</h3>
             <p>Live standings, race results, pit stop data, and season progress - all in real-time.</p>
+            <div style="margin-top: 1rem; font-size: 0.8rem; color: #666;">
+                🏆 Standings • 📈 Charts • ⏱️ Telemetry
+            </div>
         </div>
         """, unsafe_allow_html=True)
     
     with col2:
         st.markdown("""
         <div class="f1-card">
-            <h3>💬 F1 Chatbot</h3>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🤖</div>
+            <h3 style="color: #E10600; font-family: 'Orbitron', sans-serif;">AI CHATBOT</h3>
             <p>Ask anything about F1 - from stats queries to technical questions and race strategies.</p>
+            <div style="margin-top: 1rem; font-size: 0.8rem; color: #666;">
+                💬 Chat • 📚 Knowledge • ⚡ Instant
+            </div>
         </div>
         """, unsafe_allow_html=True)
     
     with col3:
         st.markdown("""
         <div class="f1-card">
-            <h3>📚 Sources</h3>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📋</div>
+            <h3 style="color: #E10600; font-family: 'Orbitron', sans-serif;">SOURCES</h3>
             <p>Full transparency on all APIs and data sources powering this dashboard.</p>
+            <div style="margin-top: 1rem; font-size: 0.8rem; color: #666;">
+                🔗 APIs • 📰 News • 🤝 Credits
+            </div>
         </div>
         """, unsafe_allow_html=True)
     
-    st.markdown("---")
+    # Racing flag divider
+    st.markdown("""
+    <div style="display: flex; justify-content: center; margin: 2rem 0;">
+        <span style="font-size: 1.5rem;">🏁</span>
+    </div>
+    """, unsafe_allow_html=True)
     
     # Quick info
     st.markdown("### ⚡ Highlights")
@@ -268,12 +493,50 @@ def main():
         - Fun facts & trivia
         """)
     
-    st.markdown("---")
+    # Checkered flag finish line
+    st.markdown("""
+    <div style="display: flex; justify-content: center; margin: 2rem 0 1rem 0;">
+        <div style="display: flex; flex-wrap: wrap; width: 200px;">
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+            <div style="width: 20px; height: 20px; background: #1A1A1A;"></div>
+            <div style="width: 20px; height: 20px; background: #FFF;"></div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
     st.markdown(f"""
     <div class="footer">
-        <h3 style="color: #E10600; margin-bottom: 0.5rem;">🏎️ PitWall IQ</h3>
-        <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">{APP_SUBTITLE}</p>
-        <p>An unofficial, fan-made project. All Formula 1 data, names, and trademarks belong to their respective owners.</p>
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏎️</div>
+        <h3 style="color: #E10600; margin-bottom: 0.25rem; font-family: 'Orbitron', sans-serif; letter-spacing: 3px;">
+            PITWALL IQ
+        </h3>
+        <p style="font-size: 1rem; color: #E10600; margin-bottom: 1rem; letter-spacing: 2px;">
+            {APP_SUBTITLE}
+        </p>
+        <p style="font-size: 0.8rem; color: #666;">
+            An unofficial, fan-made project.<br>
+            All Formula 1 data, names, and trademarks belong to their respective owners.
+        </p>
+        <div style="margin-top: 1rem; font-size: 1.2rem;">
+            🏆 🏁 🏎️ 🏁 🏆
+        </div>
     </div>
     """, unsafe_allow_html=True)
 

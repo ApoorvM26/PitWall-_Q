@@ -71,9 +71,26 @@ def render_message(role: str, content: str, source: str | None = None):
             st.caption(source_label)
 
 
-# Page header
-st.title("💬 F1 Chatbot")
-st.markdown("#### *Your AI-Powered Pit Crew*")
+# Racing header
+st.markdown("""
+<div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+    <span style="font-size: 2.5rem;">🤖</span>
+    <div>
+        <h1 style="margin: 0; font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">F1 CHATBOT</h1>
+        <p style="margin: 0; color: #E10600; font-size: 0.9rem; letter-spacing: 2px;">YOUR AI-POWERED PIT CREW</p>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+# Racing stripe divider
+st.markdown("""
+<div style="display: flex; gap: 3px; margin-bottom: 1rem;">
+    <div style="width: 30px; height: 3px; background: #E10600;"></div>
+    <div style="width: 30px; height: 3px; background: #FFF;"></div>
+    <div style="width: 30px; height: 3px; background: #E10600;"></div>
+</div>
+""", unsafe_allow_html=True)
+
 st.markdown("Ask me anything about Formula 1!")
 
 # Sidebar with info and controls
