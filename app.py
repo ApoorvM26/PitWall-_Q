@@ -7,7 +7,7 @@ A lightweight, stateless F1 analytics dashboard with AI-powered chat.
 
 import streamlit as st
 
-from core.config import APP_TITLE, APP_SUBTITLE, APP_ICON
+from core.config import APP_TITLE, APP_SUBTITLE, APP_ICON, APP_TAGLINE
 
 # Page configuration must be the first Streamlit command
 st.set_page_config(
@@ -194,8 +194,9 @@ def main():
         st.caption("v1.0.0 | Unofficial Fan Project")
     
     # Main content - Landing page
-    st.title(f"{APP_ICON} Welcome to PitWall IQ")
-    st.markdown("### Your Ultimate Formula 1 Intelligence Hub")
+    st.title(f"{APP_ICON} PitWall IQ")
+    st.markdown(f"## *{APP_SUBTITLE}*")
+    st.caption(APP_TAGLINE)
     
     st.markdown("""
     ---
@@ -268,10 +269,11 @@ def main():
         """)
     
     st.markdown("---")
-    st.markdown("""
+    st.markdown(f"""
     <div class="footer">
-        <p>🏎️ PitWall IQ is an unofficial, fan-made project.</p>
-        <p>All Formula 1 data, names, and trademarks belong to their respective owners.</p>
+        <h3 style="color: #E10600; margin-bottom: 0.5rem;">🏎️ PitWall IQ</h3>
+        <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">{APP_SUBTITLE}</p>
+        <p>An unofficial, fan-made project. All Formula 1 data, names, and trademarks belong to their respective owners.</p>
     </div>
     """, unsafe_allow_html=True)
 

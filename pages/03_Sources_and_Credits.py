@@ -25,7 +25,8 @@ st.set_page_config(
 )
 
 st.title("📚 Sources & Credits")
-st.markdown("Full transparency on all data sources and tools powering PitWall IQ")
+st.markdown("#### *Race Smarter. Know Everything.*")
+st.markdown("Full transparency on all data sources and tools powering **PitWall IQ**")
 
 st.divider()
 

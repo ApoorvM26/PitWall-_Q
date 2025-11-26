@@ -46,6 +46,7 @@ st.set_page_config(
 )
 
 st.title("📊 F1 Overview Dashboard")
+st.markdown("#### *Race Smarter. Know Everything.*")
 st.markdown("Live standings, race insights, and comprehensive F1 statistics")
 
 # Season selector

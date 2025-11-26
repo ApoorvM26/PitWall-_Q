@@ -105,8 +105,9 @@ CACHE_TTL_RECORDS: Final[int] = 14400       # 4 hours
 # UI CONSTANTS
 # =============================================================================
 APP_TITLE: Final[str] = "🏎️ PitWall IQ"
-APP_SUBTITLE: Final[str] = "Formula 1 Intelligence Hub"
+APP_SUBTITLE: Final[str] = "Race Smarter. Know Everything."
 APP_ICON: Final[str] = "🏎️"
+APP_TAGLINE: Final[str] = "Your AI-Powered Pit Crew for F1 Intelligence"
 
 # F1 Team Colors (2024 season)
 TEAM_COLORS: Final[dict[str, str]] = {

@@ -35,9 +35,9 @@ def get_welcome_message() -> str:
     """Generate a welcome message with current season stats."""
     stats = get_quick_stats()
     
-    welcome = f"""👋 Welcome to **PitWall IQ Chatbot**!
+    welcome = f"""👋 Welcome to **PitWall IQ** — *Race Smarter. Know Everything.*
 
-I'm your F1 expert assistant. I can help you with:
+I'm your AI-powered pit crew for F1 intelligence! I can help you with:
 - 📊 **Live stats** - standings, results, points
 - 🏎️ **Race info** - schedules, pit stops, speeds  
 - 📚 **F1 knowledge** - history, rules, technical details
@@ -73,6 +73,7 @@ def render_message(role: str, content: str, source: str | None = None):
 
 # Page header
 st.title("💬 F1 Chatbot")
+st.markdown("#### *Your AI-Powered Pit Crew*")
 st.markdown("Ask me anything about Formula 1!")
 
 # Sidebar with info and controls
