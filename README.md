@@ -217,6 +217,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
+## Architecture Diagram
+<img width="2295" height="3874" alt="image" src="https://github.com/user-attachments/assets/69301519-f232-4789-a7a7-06bfefdc4749" />
+
+
 **Built with ❤️ for F1 fans everywhere**
 
 🏎️ *"If you no longer go for a gap that exists, you are no longer a racing driver."* - Ayrton Senna
