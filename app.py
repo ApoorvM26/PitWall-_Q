@@ -14,7 +14,7 @@ st.set_page_config(
     page_title="PitWall IQ",
     page_icon=APP_ICON,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",  # Collapsed on mobile, expanded on desktop
     menu_items={
         "Get Help": "https://github.com/yourusername/pitwall-iq",
         "Report a bug": "https://github.com/yourusername/pitwall-iq/issues",
@@ -35,6 +35,11 @@ st.set_page_config(
     }
 )
 
+# Mobile viewport optimization
+st.markdown("""
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+""", unsafe_allow_html=True)
+
 # Custom CSS for enhanced styling with F1 racing visuals
 st.markdown("""
 <style>
@@ -45,6 +50,17 @@ st.markdown("""
     .stApp {
         background: 
             linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 50%, #0D0D0D 100%);
+    }
+    
+    /* Mobile-first responsive design */
+    * {
+        box-sizing: border-box;
+    }
+    
+    /* Better mobile scrolling */
+    html, body {
+        -webkit-overflow-scrolling: touch;
+        overflow-x: hidden;
     }
     
     /* Checkered flag pattern for headers */
@@ -58,42 +74,57 @@ st.markdown("""
     
     /* Racing stripe accent */
     .main .block-container {
-        padding-top: 2rem;
+        padding: 1rem;
         border-left: 4px solid;
         border-image: linear-gradient(180deg, #E10600 0%, #FF1E1E 50%, #E10600 100%) 1;
     }
     
-    /* Header styling with racing font */
+    /* Header styling with racing font - responsive */
     h1 {
         font-family: 'Orbitron', 'Titillium Web', sans-serif !important;
         font-weight: 900 !important;
         color: #FFFFFF !important;
         text-shadow: 2px 2px 4px rgba(225, 6, 0, 0.4);
-        letter-spacing: 2px;
+        letter-spacing: 1px;
+        font-size: clamp(1.5rem, 5vw, 2.5rem) !important;
+        line-height: 1.2;
     }
     
-    h2, h3 {
+    h2 {
         font-family: 'Titillium Web', sans-serif;
         font-weight: 700;
+        font-size: clamp(1.2rem, 4vw, 2rem) !important;
     }
     
-    /* Racing number style for metrics */
+    h3 {
+        font-family: 'Titillium Web', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1rem, 3.5vw, 1.5rem) !important;
+    }
+    
+    p {
+        font-size: clamp(0.9rem, 2.5vw, 1rem);
+        line-height: 1.6;
+    }
+    
+    /* Racing number style for metrics - responsive */
     [data-testid="stMetric"] {
         background: linear-gradient(145deg, #1A1A1A, #252525);
-        padding: 1rem;
+        padding: 0.75rem;
         border-radius: 10px;
         border: 1px solid #333;
         border-top: 3px solid #E10600;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
         position: relative;
+        min-height: auto;
     }
     
     [data-testid="stMetric"]::before {
         content: "🏁";
         position: absolute;
-        top: -10px;
-        right: 10px;
-        font-size: 1.2rem;
+        top: -8px;
+        right: 8px;
+        font-size: clamp(0.9rem, 3vw, 1.2rem);
         opacity: 0.3;
     }
     
@@ -101,9 +132,14 @@ st.markdown("""
         color: #E10600 !important;
         font-weight: 700;
         font-family: 'Orbitron', monospace;
+        font-size: clamp(1.2rem, 4vw, 1.8rem) !important;
     }
     
-    /* Sidebar with racing stripe */
+    [data-testid="stMetricLabel"] {
+        font-size: clamp(0.75rem, 2.5vw, 0.9rem) !important;
+    }
+    
+    /* Sidebar with racing stripe - mobile responsive */
     [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #0D0D0D 0%, #151515 50%, #0D0D0D 100%);
         border-right: 3px solid #E10600;
@@ -127,11 +163,18 @@ st.markdown("""
     
     [data-testid="stSidebar"] .stMarkdown h1 {
         color: #E10600;
-        font-size: 1.8rem;
+        font-size: clamp(1.2rem, 4vw, 1.8rem) !important;
         font-family: 'Orbitron', sans-serif !important;
     }
     
-    /* Racing-style buttons */
+    /* Mobile sidebar adjustments */
+    @media (max-width: 768px) {
+        [data-testid="stSidebar"][aria-expanded="true"] {
+            width: 85vw !important;
+        }
+    }
+    
+    /* Racing-style buttons - mobile friendly */
     .stButton > button {
         background: linear-gradient(90deg, #E10600, #FF1E1E);
         color: white;
@@ -143,6 +186,9 @@ st.markdown("""
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
+        min-height: 44px; /* Touch-friendly size */
+        font-size: clamp(0.8rem, 2.5vw, 1rem);
+        padding: 0.5rem 1rem;
     }
     
     .stButton > button::after {
@@ -152,14 +198,22 @@ st.markdown("""
         transition: right 0.3s ease;
     }
     
-    .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(225, 6, 0, 0.5);
-        padding-right: 30px;
+    /* Only apply hover effects on non-touch devices */
+    @media (hover: hover) and (pointer: fine) {
+        .stButton > button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(225, 6, 0, 0.5);
+            padding-right: 30px;
+        }
+        
+        .stButton > button:hover::after {
+            right: 10px;
+        }
     }
     
-    .stButton > button:hover::after {
-        right: 10px;
+    /* Mobile tap feedback */
+    .stButton > button:active {
+        transform: scale(0.98);
     }
     
     /* Tab styling with racing feel */
@@ -202,10 +256,10 @@ st.markdown("""
         border-left: 3px solid #E10600;
     }
     
-    /* Custom F1 card class */
+    /* Custom F1 card class - responsive */
     .f1-card {
         background: linear-gradient(145deg, #1A1A1A, #252525);
-        padding: 1.5rem;
+        padding: clamp(1rem, 3vw, 1.5rem);
         border-radius: 12px;
         border: 1px solid #333;
         border-top: 3px solid #E10600;
@@ -213,6 +267,17 @@ st.markdown("""
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
         position: relative;
         overflow: hidden;
+        width: 100%;
+    }
+    
+    .f1-card h3 {
+        font-size: clamp(1rem, 4vw, 1.3rem) !important;
+        margin-bottom: 0.5rem;
+    }
+    
+    .f1-card p {
+        font-size: clamp(0.85rem, 2.5vw, 1rem);
+        margin-bottom: 0.5rem;
     }
     
     .f1-card::before {
@@ -220,8 +285,8 @@ st.markdown("""
         position: absolute;
         top: 0;
         right: 0;
-        width: 60px;
-        height: 60px;
+        width: clamp(40px, 10vw, 60px);
+        height: clamp(40px, 10vw, 60px);
         background: linear-gradient(135deg, transparent 50%, rgba(225, 6, 0, 0.1) 50%);
     }
     
@@ -318,6 +383,130 @@ st.markdown("""
     .tire-soft { color: #FF0000; }
     .tire-medium { color: #FFFF00; }
     .tire-hard { color: #FFFFFF; }
+    
+    /* ========================================================================= */
+    /* MOBILE RESPONSIVE BREAKPOINTS */
+    /* ========================================================================= */
+    
+    /* Tablets and below (768px) */
+    @media (max-width: 768px) {
+        .main .block-container {
+            padding: 0.5rem;
+            padding-top: 1rem;
+        }
+        
+        /* Stack columns on mobile */
+        [data-testid="column"] {
+            width: 100% !important;
+            flex: 100% !important;
+            max-width: 100% !important;
+            min-width: 100% !important;
+        }
+        
+        /* Better spacing for mobile */
+        h1 {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2, h3 {
+            margin-top: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Smaller metric cards */
+        [data-testid="stMetric"] {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Adjust card padding */
+        .f1-card {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        /* Smaller racing stripes */
+        .f1-card::before {
+            width: 30px;
+            height: 30px;
+        }
+        
+        /* Better chat input on mobile */
+        [data-testid="stChatInput"] {
+            font-size: 16px !important; /* Prevent zoom on iOS */
+        }
+        
+        /* DataFrame scrolling */
+        [data-testid="stDataFrame"] {
+            font-size: 0.8rem;
+        }
+        
+        /* Tab adjustments */
+        .stTabs [data-baseweb="tab"] {
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+        }
+    }
+    
+    /* Small phones (480px) */
+    @media (max-width: 480px) {
+        .main .block-container {
+            padding: 0.25rem;
+        }
+        
+        h1 {
+            letter-spacing: 0.5px;
+        }
+        
+        [data-testid="stMetric"] {
+            padding: 0.4rem;
+        }
+        
+        .f1-card {
+            padding: 0.75rem;
+        }
+        
+        /* Smaller icons on mobile */
+        .f1-card > div:first-child {
+            font-size: 2rem !important;
+        }
+        
+        /* Adjust button text */
+        .stButton > button {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            letter-spacing: 0.5px;
+        }
+    }
+    
+    /* Large screens - maximize space */
+    @media (min-width: 1200px) {
+        .main .block-container {
+            max-width: 1400px;
+            padding: 2rem 3rem;
+        }
+    }
+    
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+        /* Larger touch targets */
+        button, a, [role="button"] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* Prevent text selection on tap */
+        .stButton > button {
+            -webkit-tap-highlight-color: rgba(225, 6, 0, 0.3);
+            user-select: none;
+        }
+        
+        /* Better scroll */
+        * {
+            -webkit-overflow-scrolling: touch;
+        }
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -485,7 +674,7 @@ def main():
         **AI-Powered Insights**
         - Smart query routing
         - F1-expert chatbot
-        - Powered by Groq LLM
+        - Powered by Google Gemini
         
         **Comprehensive Stats**
         - Telemetry data

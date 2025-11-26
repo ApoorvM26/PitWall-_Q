@@ -22,6 +22,7 @@ st.set_page_config(
     page_title="Sources & Credits | PitWall IQ",
     page_icon=APP_ICON,
     layout="wide",
+    initial_sidebar_state="auto",  # Better for mobile
 )
 
 # Racing header
@@ -127,12 +128,12 @@ st.markdown("### 🤖 AI / LLM Provider")
 st.markdown(f"""
 <div style="background: linear-gradient(145deg, #1A1A1A, #252525); 
             padding: 1.5rem; border-radius: 12px; border: 1px solid #333;">
-    <h4 style="color: #E10600; margin-top: 0;">Groq Cloud</h4>
+    <h4 style="color: #E10600; margin-top: 0;">Google Gemini</h4>
     <p><strong>Purpose:</strong> AI-powered chat responses for general F1 questions</p>
     <p><strong>Model:</strong> <code>{LLM_MODEL}</code></p>
-    <p><strong>Description:</strong> Groq provides ultra-fast LLM inference using custom LPU (Language Processing Unit) hardware. The chatbot uses this for answering general F1 knowledge questions, explaining technical concepts, and providing historical context.</p>
-    <p><strong>Website:</strong> <a href="https://groq.com" target="_blank">groq.com</a></p>
-    <p><strong>API Docs:</strong> <a href="https://console.groq.com/docs" target="_blank">Groq Console</a></p>
+    <p><strong>Description:</strong> Google Gemini provides advanced AI capabilities with multimodal understanding. The chatbot uses Gemini 2.5 Flash for fast, accurate responses to F1 knowledge questions, technical explanations, and historical context.</p>
+    <p><strong>Website:</strong> <a href="https://ai.google.dev" target="_blank">ai.google.dev</a></p>
+    <p><strong>API Docs:</strong> <a href="https://ai.google.dev/gemini-api/docs" target="_blank">Gemini API Docs</a></p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -165,7 +166,7 @@ with tech_col2:
 with tech_col3:
     st.markdown("""
     **AI/ML**
-    - Groq SDK
+    - Google Gemini API
     - Custom routing logic
     """)
 

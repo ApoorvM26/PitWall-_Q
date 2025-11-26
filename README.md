@@ -57,7 +57,7 @@ PitWall-IQ/
 │   ├── news_web.py                 # RSS news fetcher
 │   └── fun_facts_web.py            # Trivia & records
 ├── chat/
-│   ├── llm_client.py               # Groq LLM client
+│   ├── llm_client.py               # Google Gemini LLM client
 │   └── router.py                   # Query routing logic
 ├── .streamlit/
 │   └── config.toml                 # Streamlit theme

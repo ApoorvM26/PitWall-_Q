@@ -21,6 +21,7 @@ st.set_page_config(
     page_title="F1 Chatbot | PitWall IQ",
     page_icon=APP_ICON,
     layout="wide",
+    initial_sidebar_state="auto",  # Better for mobile
 )
 
 # Initialize chat history in session state
