@@ -1,4 +1,4 @@
-<img width="2295" height="3874" alt="image" src="https://github.com/user-attachments/assets/1243a009-c86d-41b6-b3ec-34789ec2e861" /># 🏎️ PitWall IQ
+# 🏎️ PitWall IQ
 
 **Your Ultimate Formula 1 Intelligence, Analytics, and Insights Dashboard**
 
